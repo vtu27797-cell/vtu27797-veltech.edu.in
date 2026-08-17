@@ -1,0 +1,55 @@
+https://www.codechef.com/problems/LAPIN
+PROGRAM:
+import sys
+def solve():
+    input_data = sys.stdin.read().split()
+    if not input_data:
+        return
+    
+    t = int(input_data[0])
+    results = []
+    
+    for i in range(1, t + 1):
+        s = input_data[i]
+        n = len(s)
+        
+        freq = [0] * 26
+        
+        # Determine the boundaries for the two halves
+        half_len = n // 2
+        
+        # Increment counts for the left half
+        for j in range(half_len):
+            freq[ord(s[j]) - ord('a')] += 1
+            
+        # Decrement counts for the right half (skipping the middle char if length is odd)
+        right_start = n - half_len
+        for j in range(right_start, n):
+            freq[ord(s[j]) - ord('a')] -= 1
+            
+        # If all frequencies return to 0, it is a Lapindrome
+        if all(count == 0 for count in freq):
+            results.append("YES")
+        else:
+            results.append("NO")
+            
+    print("\n".join(results))
+
+if __name__ == "__main__":
+    solve()
+INPUT AND OUTPUT :
+Sample Input
+6
+gaga
+abcde
+rotor
+xyzxy
+abbaab
+ababc
+Your Output
+YES
+NO
+YES
+YES
+NO
+NO
